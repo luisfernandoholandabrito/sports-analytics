@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sports Analytics — central gratuita de estatísticas de NBA, NFL e futebol.">
+<title>Sports Analytics | Central de Estatísticas</title>
+<link rel="preconnect" href="https://site.api.espn.com">
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#26344e;--text:#edf3ff;--muted:#9aabc5;--accent:#8b7cff;--green:#35c99a;--red:#ff7185;--shadow:0 18px 50px #0004}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#26235b 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{padding:26px 18px;border-right:1px solid var(--line);background:#0c1426e8;position:sticky;top:0;height:100vh}.brand{display:flex;gap:11px;align-items:center;margin:0 8px 34px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b7cff,#4dcbba);display:grid;place-items:center;font-weight:900;color:#07101e}.brand strong{display:block;letter-spacing:.05em}.brand small{color:var(--muted);font-size:11px}.nav-label{color:#7385a2;font-size:10px;letter-spacing:.15em;margin:22px 10px 8px}.nav button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;color:#b9c6db;background:transparent;border:0;padding:12px;border-radius:10px;margin:3px 0}.nav button.active,.nav button:hover{background:#202b47;color:white}.nav .ico{width:20px;text-align:center}.side-note{position:absolute;bottom:22px;left:22px;right:22px;color:#8293af;font-size:11px}.main{padding:30px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:28px}.eyebrow{color:#9b8fff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,34px);margin:5px 0 3px;letter-spacing:-.04em}.sub{color:var(--muted);margin:0}.status{display:flex;align-items:center;gap:8px;color:#a9b9d0;background:#121d32;border:1px solid var(--line);padding:9px 12px;border-radius:999px;font-size:12px;white-space:nowrap}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tab{border:1px solid var(--line);color:#aebbd0;background:#111a2d;padding:9px 15px;border-radius:10px}.tab.active{background:#292653;border-color:#6960cb;color:white}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#151f34,#10182a);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.card h2{font-size:16px;margin:0}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.controls{display:flex;gap:9px;flex-wrap:wrap}.field{background:#0c1527;border:1px solid #2a3954;color:var(--text);border-radius:10px;padding:10px 12px;min-height:42px;outline:none}.field:focus{border-color:#8b7cff;box-shadow:0 0 0 3px #8b7cff22}.controls input{flex:1;min-width:190px}.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(135deg,#8c7cff,#6d65db);color:white;font-weight:700}.btn.secondary{background:#202c45;border:1px solid #354561;color:#dbe5f7}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#101a2d}.stat label{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:24px;display:block;margin-top:5px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #26344a;font-size:13px}th{color:#8fa2bf;font-size:11px;text-transform:uppercase;letter-spacing:.07em}td{color:#dce6f7}.team{display:flex;align-items:center;gap:9px}.crest{width:28px;height:28px;border-radius:9px;background:#253353;display:grid;place-items:center;font-size:11px;font-weight:800;color:#d5d0ff}.pill{font-size:10px;padding:4px 8px;border-radius:999px;background:#1e3b37;color:#70e2bd}.pill.loss{background:#422735;color:#ff9ca9}.empty{padding:32px 15px;text-align:center;color:#91a2bc}.loading{display:flex;align-items:center;gap:9px;color:#b5c2d8;padding:20px}.spinner{width:16px;height:16px;border:2px solid #465371;border-top-color:#a79cff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.notice{border:1px solid #574e88;background:#242344;color:#d4d0ff;border-radius:12px;padding:12px 14px;font-size:12px}.error{color:#ffabb6}.player-results{display:grid;gap:7px;margin-top:10px}.player-option{display:flex;justify-content:space-between;align-items:center;background:#111c30;border:1px solid var(--line);padding:11px;border-radius:10px;color:var(--text);text-align:left}.player-option:hover{border-color:#8b7cff}.hidden{display:none!important}.footer{margin-top:28px;color:#72839e;font-size:11px;text-align:center}.hamb{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0}.nav{display:flex;overflow:auto;margin-top:12px}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 12px}.main{padding:22px 16px}.span-8,.span-4{grid-column:span 12}.span-6{grid-column:span 12}}
+@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.status{font-size:11px}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:15px}.main{padding:18px 12px}.nav button{font-size:12px}.controls>*{width:100%}.controls input{min-width:0}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">SA</div><div><strong>SPORTS ANALYTICS</strong><small>INTELIGÊNCIA ESPORTIVA</small></div></div>
+  <div class="nav-label">MENU PRINCIPAL</div>
+  <nav class="nav">
+    <button class="active" data-view="inicio"><span class="ico">▦</span> Visão geral</button>
+    <button data-view="jogos"><span class="ico">◷</span> Jogos e resultados</button>
+    <button data-view="jogadores"><span class="ico">♙</span> Análise de atleta</button>
+    <button data-view="equipes"><span class="ico">♧</span> Equipes</button>
+  </nav>
+  <div class="side-note">Dados esportivos fornecidos pela ESPN. Projeto independente e gratuito.</div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div><div class="eyebrow">CENTRAL DE DESEMPENHO</div><h1 id="pageTitle">Visão geral</h1><p class="sub" id="pageSub">Acompanhe partidas e explore estatísticas em um só lugar.</p></div>
+    <div class="status"><span class="dot"></span><span id="connection">Conectando aos dados...</span></div>
+  </header>
+  <div class="tabs" id="leagueTabs">
+    <button class="tab active" data-league="nba">🏀 NBA</button>
+    <button class="tab" data-league="nfl">🏈 NFL</button>
+    <button class="tab" data-league="eng.1">⚽ Premier League</button>
+    <button class="tab" data-league="esp.1">⚽ La Liga</button>
+    <button class="tab" data-league="ger.1">⚽ Bundesliga</button>
+    <button class="tab" data-league="ita.1">⚽ Serie A</button>
+    <button class="tab" data-league="fra.1">⚽ Ligue 1</button>
+    <button class="tab" data-league="uefa.champions">🏆 Champions</button>
+  </div>
+  <section id="view-inicio" class="view">
+    <div class="grid">
+      <div class="card span-8">
+        <div class="card-head"><h2>Partidas recentes e próximas</h2><span class="tiny" id="leagueName">NBA</span></div>
+        <div class="controls"><select class="field" id="dateRange"><option value="7">Últimos 7 dias</option><option value="14">Últimos 14 dias</option><option value="30">Últimos 30 dias</option></select><button class="btn" id="refresh">Atualizar dados</button></div>
+        <div id="scoreboard" class="loading"><span class="spinner"></span> Buscando partidas...</div>
+      </div>
+      <div class="card span-4">
+        <div class="card-head"><h2>Explore por esporte</h2></div>
+        <p class="muted">Escolha uma competição para consultar jogos e placares.</p>
+        <div class="notice">Use as abas acima para alternar entre NBA, NFL e as principais ligas europeias.</div>
+        <div style="height:14px"></div>
+        <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+          <div class="stat"><label>Competições</label><strong>8+</strong></div>
+          <div class="stat"><label>Períodos</label><strong>7/10</strong></div>
+        </div>
+      </div>
+      <div class="card span-12">
+        <div class="card-head"><h2>Como usar a plataforma</h2></div>
+        <div class="grid">
+          <div class="span-4"><b>1. Escolha o esporte</b><p class="muted tiny">Selecione NBA, NFL ou uma liga europeia nas abas superiores.</p></div>
+          <div class="span-4"><b>2. Consulte um atleta</b><p class="muted tiny">Abra Análise de atleta e pesquise pelo nome ou informe o ID ESPN do perfil.</p></div>
+          <div class="span-4"><b>3. Analise o período</b><p class="muted tiny">Selecione os últimos 5, 7 ou 10 jogos e veja os registros disponíveis.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="view-jogos" class="view hidden">
+    <div class="card">
+      <div class="card-head"><h2>Jogos e resultados</h2><span class="tiny">Dados da competição selecionada</span></div>
+      <div class="controls"><select class="field" id="gameDays"><option value="7">Últimos 7 dias</option><option value="14">Últimos 14 dias</option><option value="30">Últimos 30 dias</option></select><button class="btn" id="loadGames">Carregar partidas</button></div>
+      <div id="gamesTable" class="loading"><span class="spinner"></span> Carregando...</div>
+    </div>
+  </section>
+  <section id="view-jogadores" class="view hidden">
+    <div class="grid">
+      <div class="card span-12">
+        <div class="card-head"><h2>Pesquisa e análise de atleta</h2><span class="tiny">Registros por partida</span></div>
+        <p class="muted tiny">Pesquise o atleta. Se a busca automática não localizar, você pode abrir o perfil na ESPN e informar o número de identificação (ID) do atleta.</p>
+        <div class="controls"><input class="field" id="playerSearch" placeholder="Ex.: LeBron James, Patrick Mahomes, Erling Haaland"><select class="field" id="playerPeriod"><option value="5">Últimos 5 jogos</option><option value="7" selected>Últimos 7 jogos</option><option value="10">Últimos 10 jogos</option></select><button class="btn" id="searchPlayer">Pesquisar atleta</button></div>
+        <div id="playerChoices" class="player-results"></div>
+      </div>
+      <div class="card span-12 hidden" id="playerPanel">
+        <div class="card-head"><div><h2 id="playerName">Atleta</h2><span class="tiny" id="playerMeta"></span></div><span class="pill">DADOS ESPN</span></div>
+        <div id="playerSummary" class="stats"></div>
+        <div style="height:18px"></div><div class="card-head"><h2>Desempenho por partida</h2><span class="tiny" id="playerPeriodLabel"></span></div>
+        <div id="playerLogs" class="table-wrap"></div>
+        <div class="notice" style="margin-top:14px">As estatísticas exibidas dependem da cobertura disponível para o esporte, atleta e temporada. Nem todas as métricas avançadas estão disponíveis em todas as ligas.</div>
+      </div>
+      <div class="card span-12">
+        <div class="card-head"><h2>Consultar pelo ID ESPN</h2></div>
+        <div class="controls"><input class="field" id="athleteId" placeholder="ID numérico do atleta"><button class="btn secondary" id="loadAthleteId">Consultar ID</button></div>
+        <p class="tiny muted">O ID geralmente aparece no endereço do perfil do atleta na ESPN. Exemplo: espn.com/nba/player/_/id/1966/... — neste exemplo, o ID é 1966.</p>
+      </div>
+    </div>
+  </section>
+  <section id="view-equipes" class="view hidden">
+    <div class="card">
+      <div class="card-head"><h2>Equipes da competição</h2></div>
+      <div class="controls"><button class="btn" id="loadTeams">Carregar equipes</button></div>
+      <div id="teamsTable" class="loading">Selecione uma competição e carregue as equipes.</div>
+    </div>
+  </section>
+  <div class="footer">SPORTS ANALYTICS · Plataforma independente · Dados consultados em serviços públicos da ESPN · Não afiliada à ESPN</div>
+</main></div>
+<script>
+const ESPN='https://site.api.espn.com/apis/site/v2/sports';
+const CORE='https://site.api.espn.com/apis/site/v2/sports';
+const leagues={
+ nba:{sport:'basketball',league:'nba',name:'NBA',kind:'basketball'},
+ nfl:{sport:'football',league:'nfl',name:'NFL',kind:'football'},
+ 'eng.1':{sport:'soccer',league:'eng.1',name:'Premier League',kind:'soccer'},
+ 'esp.1':{sport:'soccer',league:'esp.1',name:'La Liga',kind:'soccer'},
+ 'ger.1':{sport:'soccer',league:'ger.1',name:'Bundesliga',kind:'soccer'},
+ 'ita.1':{sport:'soccer',league:'ita.1',name:'Serie A',kind:'soccer'},
+ 'fra.1':{sport:'soccer',league:'fra.1',name:'Ligue 1',kind:'soccer'},
+ 'uefa.champions':{sport:'soccer',league:'uefa.champions',name:'Champions League',kind:'soccer'}
+};
+let current='nba', currentView='inicio', lastEvents=[];
+const $=id=>document.getElementById(id);
+function apiUrl(path){return `${ESPN}/${path}`;}
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error(`A fonte respondeu com HTTP ${r.status}`);return r.json();}
+function dateParam(days){const d=new Date();d.setDate(d.getDate()-Number(days));return d.toISOString().slice(0,10).replaceAll('-','');}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStatus(t,ok=true){$('connection').textContent=t;$('connection').previousElementSibling.style.background=ok?'var(--green)':'var(--red)';}
+function conf(){return leagues[current];}
+function eventRows(events){if(!events?.length)return '<div class="empty">Nenhuma partida encontrada nesse período.</div>';
+return `<div class="table-wrap"><table><thead><tr><th>Partida</th><th>Competição</th><th>Data</th><th>Placar</th><th>Status</th></tr></thead><tbody>${events.map(e=>{
+ const c=e.competitions?.[0], comps=c?.competitors||[], home=comps.find(x=>x.homeAway==='home')||comps[0], away=comps.find(x=>x.homeAway==='away')||comps[1], status=e.status?.type?.shortDetail||e.status?.type?.description||'—';
+ const names=[away?.team?.displayName||'Visitante',home?.team?.displayName||'Mandante'];
+ const scores=[away?.score??'—',home?.score??'—'];
+ const date=e.date?new Date(e.date).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—';
+ return `<tr><td><div class="team"><span class="crest">${esc((away?.team?.abbreviation||'??').slice(0,3))}</span>${esc(names[0])}<br><span class="muted">vs</span> ${esc(names[1])}<span class="crest">${esc((home?.team?.abbreviation||'??').slice(0,3))}</span></div></td><td>${esc(e.season?.name||conf().name)}</td><td>${date}</td><td><b>${esc(scores[0])} – ${esc(scores[1])}</b></td><td><span class="pill ${status.toLowerCase().includes('final')?'':'loss'}">${esc(status)}</span></td></tr>`;
+}).join('')}</tbody></table></div>`;}
+async function loadScoreboard(target='scoreboard',days=7){
+ const c=conf();$(target).innerHTML='<div class="loading"><span class="spinner"></span> Buscando partidas reais...</div>';
+ try{
+  const url=apiUrl(`${c.sport}/${c.league}/scoreboard?dates=${dateParam(days)}-${dateParam(0)}&limit=100`);
+  const data=await getJSON(url);lastEvents=data.events||[];$(target).innerHTML=eventRows(lastEvents);setStatus('Dados atualizados');$('leagueName').textContent=c.name;
+ }catch(e){$(target).innerHTML=`<div class="empty error">Não foi possível carregar os jogos. ${esc(e.message)}<br><br>Verifique sua conexão ou tente novamente mais tarde.</div>`;setStatus('Fonte indisponível',false);}
+}
+function showView(v){currentView=v;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$('view-'+v).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));const titles={inicio:['Visão geral','Acompanhe partidas e explore estatísticas em um só lugar.'],jogos:['Jogos e resultados','Consulte partidas recentes da competição selecionada.'],jogadores:['Análise de atleta','Explore o desempenho individual jogo a jogo.'],equipes:['Equipes','Consulte os clubes e franquias da competição.']};$('pageTitle').textContent=titles[v][0];$('pageSub').textContent=titles[v][1];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-league]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.league;document.querySelectorAll('[data-league]').forEach(x=>x.classList.toggle('active',x===b));$('leagueName').textContent=conf().name;loadScoreboard('scoreboard', $('dateRange').value);if(currentView==='jogos')loadScoreboard('gamesTable',$('gameDays').value);}));
+$('refresh').onclick=()=>loadScoreboard('scoreboard',$('dateRange').value);
+$('loadGames').onclick=()=>loadScoreboard('gamesTable',$('gameDays').value);
+$('dateRange').onchange=()=>loadScoreboard('scoreboard',$('dateRange').value);
+$('loadTeams').onclick=async()=>{const c=conf();$('teamsTable').innerHTML='<div class="loading"><span class="spinner"></span> Carregando equipes...</div>';try{const d=await getJSON(apiUrl(`${c.sport}/${c.league}/teams?limit=100`));const teams=d.sports?.[0]?.leagues?.[0]?.teams||[];$('teamsTable').innerHTML=teams.length?`<div class="table-wrap"><table><thead><tr><th>Equipe</th><th>Nome completo</th><th>Abreviação</th></tr></thead><tbody>${teams.map(x=>{let t=x.team;return `<tr><td><div class="team">${t.logos?.[0]?.href?`<img src="${esc(t.logos[0].href)}" width="27" height="27" alt="" onerror="this.style.display='none'">`:''}<b>${esc(t.displayName)}</b></div></td><td>${esc(t.name||'—')}</td><td>${esc(t.abbreviation||'—')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Lista de equipes não disponível para esta competição.</div>';}catch(e){$('teamsTable').innerHTML=`<div class="empty error">Não foi possível carregar as equipes: ${esc(e.message)}</div>`;}};
+async function searchAthletes(){
+ const q=$('playerSearch').value.trim();if(!q){$('playerChoices').innerHTML='<div class="tiny error">Digite o nome de um atleta.</div>';return;}
+ const c=conf();$('playerChoices').innerHTML='<div class="loading"><span class="spinner"></span> Pesquisando atleta...</div>';
+ try{
+  // ESPN athlete search endpoint. Availability and search behavior can vary by competition.
+  const url=apiUrl(`${c.sport}/${c.league}/athletes?limit=1000&search=${encodeURIComponent(q)}`);
+  const d=await getJSON(url);let list=d.items||d.athletes||d.sports?.[0]?.leagues?.[0]?.athletes||[];
+  list=list.map(x=>x.athlete||x).filter(x=>x.id);
+  if(!list.length)throw new Error('A busca não retornou atletas. Tente o ID ESPN do perfil.');
+  $('playerChoices').innerHTML=list.slice(0,12).map(a=>`<button class="player-option" data-id="${esc(a.id)}" data-name="${esc(a.displayName||a.fullName||a.name||'Atleta')}"><span><b>${esc(a.displayName||a.fullName||a.name||'Atleta')}</b><br><span class="tiny">ID ESPN: ${esc(a.id)}</span></span><span>Ver análise →</span></button>`).join('');
+  document.querySelectorAll('.player-option').forEach(b=>b.onclick=()=>loadAthlete(b.dataset.id,b.dataset.name));
+ }catch(e){$('playerChoices').innerHTML=`<div class="notice">Não foi possível localizar automaticamente: ${esc(e.message)}<br>Você ainda pode consultar pelo ID ESPN no campo abaixo. Em algumas ligas, a busca pública de atletas é limitada.</div>`;}
+}
+$('searchPlayer').onclick=searchAthletes;$('playerSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchAthletes();});
+$('loadAthleteId').onclick=()=>{const id=$('athleteId').value.trim();if(!/^\d+$/.test(id)){$('playerChoices').innerHTML='<div class="tiny error">Informe um ID numérico válido.</div>';return;}loadAthlete(id,'Atleta ID '+id);};
+function summarizeLogs(logs,kind){
+ const keys=Object.keys(logs?.[0]?.stats||{});let rows=logs.map(x=>x.stats||{});let nums=keys.map(k=>({key:k,vals:rows.map(r=>Number(r[k])).filter(n=>Number.isFinite(n))})).filter(x=>x.vals.length);
+ return nums.slice(0,4).map(x=>({label:x.key.replaceAll('_',' '),value:(x.vals.reduce((a,b)=>a+b,0)/x.vals.length).toFixed(1)}));
+}
+async function loadAthlete(id,name){
+ const c=conf(),n=Number($('playerPeriod').value);$('playerPanel').classList.remove('hidden');$('playerName').textContent=name;$('playerMeta').textContent=`${c.name} · ID ESPN ${id}`;$('playerLogs').innerHTML='<div class="loading"><span class="spinner"></span> Buscando histórico...</div>';$('playerSummary').innerHTML='';
+ try{
+  const [profile,logs]=await Promise.all([
+   getJSON(apiUrl(`${c.sport}/${c.league}/athletes/${id}?region=us&lang=pt-BR`)).catch(()=>null),
+   getJSON(apiUrl(`${c.sport}/${c.league}/athletes/${id}/gamelog?region=us&lang=en`))
+  ]);
+  const athlete=profile?.athlete||profile?.athletes?.[0]||profile;
+  $('playerName').textContent=athlete?.displayName||athlete?.fullName||name;
+  $('playerMeta').textContent=[athlete?.position?.displayName,athlete?.team?.displayName,`ID ESPN ${id}`].filter(Boolean).join(' · ');
+  let categories=logs.events||logs.seasonTypes?.flatMap(s=>s.categories||[])||[];
+  let entries=[];
+  function walk(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return;}if(o.eventId||o.event?.id||o.opponent||o.stats)entries.push(o);Object.values(o).forEach(v=>{if(v&&typeof v==='object')walk(v);});}
+  walk(logs);
+  // Normalize ESPN game-log shapes without assuming a fixed stat schema.
+  entries=entries.filter((x,i,a)=>a.indexOf(x)===i&&((x.stats&&Object.keys(x.stats).length)||x.event||x.eventId));
+  if(!entries.length)throw new Error('A ESPN não retornou registros de partidas para este atleta/período.');
+  entries=entries.slice(-n).reverse();
+  let statNames=new Set();entries.forEach(x=>{let s=x.stats||{};Object.keys(s).forEach(k=>statNames.add(k));});
+  const cols=[...statNames].slice(0,9);
+  const avg=cols.map(k=>{let vals=entries.map(x=>Number((x.stats||{})[k])).filter(Number.isFinite);return vals.length?{k,v:(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)}:null;}).filter(Boolean).slice(0,4);
+  $('playerSummary').innerHTML=avg.length?avg.map(x=>`<div class="stat"><label>${esc(x.k.replaceAll('_',' '))} · MÉDIA</label><strong>${x.v}</strong></div>`).join(''):'<div class="notice">Médias não disponíveis no formato retornado pela fonte.</div>';
+  $('playerPeriodLabel').textContent=`Últimos ${entries.length} registros disponíveis`;
+  $('playerLogs').innerHTML=`<table><thead><tr><th>Partida</th>${cols.map(k=>`<th>${esc(k.replaceAll('_',' '))}</th>`).join('')}</tr></thead><tbody>${entries.map(x=>{let ev=x.event||{},op=x.opponent?.displayName||x.opponent?.name||'—',date=x.gameDate||ev.date||x.date||'—';return `<tr><td>${esc(date)}<br><span class="tiny">${esc(op)}</span></td>${cols.map(k=>`<td>${esc((x.stats||{})[k]??'—')}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+  setStatus('Dados atualizados');
+ }catch(e){$('playerSummary').innerHTML='';$('playerLogs').innerHTML=`<div class="empty error">${esc(e.message)}<br><br>A disponibilidade de Game Logs varia por esporte, liga e atleta. Tente novamente ou use o perfil/ID de outro atleta.</div>`;setStatus('Histórico indisponível',false);}
+}
+loadScoreboard();
+</script></body></html>
